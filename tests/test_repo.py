@@ -1,5 +1,6 @@
 """Repo quality bar: files, README order, writing rules, CI shape."""
 
+import json
 import re
 import struct
 from pathlib import Path
@@ -29,6 +30,12 @@ REQUIRED = [
     "DECISIONS.md",
     ".env.example",
     ".pre-commit-config.yaml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "RUNBOOK.md",
+    "SCOPE.md",
+    ".gitattributes",
+    "evals/cases.jsonl",
 ]
 
 
@@ -117,3 +124,22 @@ def test_study_later_kit():
     walk = (ROOT / "docs/WALKTHROUGH.md").read_text()
     for f in sorted((ROOT / "src/gatedcrew").glob("*.py")):
         assert f.name in walk, f.name
+
+
+def test_claude_md_imports_agents_md():
+    assert "@AGENTS.md" in (ROOT / "CLAUDE.md").read_text().splitlines()
+
+
+def test_eval_cases_match_the_code():
+    from gatedcrew import fake_worker, loop, machine
+
+    gates = set(loop.WHY) | {"budget_sessions", "budget_tokens", "budget_wall_time"}
+    cases = [json.loads(ln) for ln in (ROOT / "evals/cases.jsonl").read_text().splitlines() if ln]
+    assert 5 <= len(cases) <= 10
+    assert len({c["id"] for c in cases}) == len(cases)
+    for c in cases:
+        assert set(c["input"]["faults"]) <= set(fake_worker.FAULTS), c["id"]
+        assert c["expected"]["final_state"] in machine.STATES, c["id"]
+        assert c["expected"]["gate"] in gates | {None}, c["id"]
+        path, name = c["source"].split("::")
+        assert f"def {name}(" in (ROOT / path).read_text(), c["id"]
