@@ -8,7 +8,8 @@ rule fires, the run stops and waits for `gatedcrew approve` or `gatedcrew reject
 It logs and gates. It is not a sandbox.
 
 ## Status
-See PROGRESS.md. Release candidate v0.1.0-rc1 on branch `claude/build-shiftlog`.
+Maintain. Finished portfolio piece. Release candidate v0.1.0-rc1 is merged to `main`.
+The repo is public and CI is green. See PROGRESS.md for the feature list.
 
 ## Stack
 Python 3.11+, standard library only, git. pytest and ruff for development.
@@ -47,3 +48,8 @@ verification-before-completion, requesting-code-review; security-audit.
 
 ## Do not read
 `.venv/`, `docs/build/BUILD_PROMPT.md` (unless resuming), `results/*.json` runs arrays.
+
+## Next work
+- Run gatedcrew once with a real agent as the worker (docs/HUMAN_STEPS.md step 12).
+- Check budgets before a session starts, so an approve on the last session cannot run one extra session.
+- Tag v0.1.0-rc1 and publish to PyPI if wanted (owner steps in docs/HUMAN_STEPS.md).

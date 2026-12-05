@@ -138,6 +138,16 @@ To use your own worker, pass any shell command as `--worker`. It runs in the wor
 
 A session that hits its timeout is killed with its whole process group and counts as a failure.
 
+## Status, tests and upkeep
+
+- **Status:** finished portfolio piece, in maintenance. CI runs on every push and pull request.
+- **Test:** `./init.sh` installs, lints, checks links and runs every test offline. `.venv/bin/gatedcrew readme --check` confirms the generated tables match the result files.
+- **Deploy:** nothing to deploy. It is a command-line tool you install from the repo. Owner steps for a PyPI release are in [docs/HUMAN_STEPS.md](docs/HUMAN_STEPS.md).
+- **Env vars:** gatedcrew needs none. A real agent worker may read its own key, such as `ANTHROPIC_API_KEY`. Names are in [.env.example](.env.example).
+- **Folders:** `src/gatedcrew/` (package), `tests/`, `scripts/`, `examples/`, `bench/specs/`, `results/`, `docs/`, `evals/`.
+- **Known issues:** see [Limits](#limits) below and [BLOCKERS.md](BLOCKERS.md).
+- **For agents and maintainers:** [AGENTS.md](AGENTS.md), [RUNBOOK.md](RUNBOOK.md), [SCOPE.md](SCOPE.md).
+
 ## Limits
 
 - gatedcrew logs and gates. **It is not a sandbox.** A hostile worker can call `/usr/bin/git` by its full path, open a socket from Python, or write outside the work repo. The shims are a tripwire for an honest but careless agent. Read [docs/SAFETY.md](docs/SAFETY.md) before you trust it with anything.

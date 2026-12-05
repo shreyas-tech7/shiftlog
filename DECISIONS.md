@@ -1,6 +1,19 @@
 # Decisions
 
 One line per choice: the options weighed and the reason.
+New entries use the numbered format, newest on top, right after the --- line.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR.
+- Why: Every repo gets the same agent rules (AGENTS.md), a runbook, a scope file for agent work, line-ending rules and a secret scan in CI. Agents and the owner find the same things in the same place.
+- Options we skipped: Leave the repo as it was (no shared rules, no secret scan in CI). Rewrite the README by hand (it would break the generated tables and the README tests).
+- Undo cost: low. Revert the merge commit.
+
+## Earlier choices (2026-11-20 build)
 
 - Name: `shiftlog` (npm taken) vs `gatedcrew` (PyPI and npm free). Picked `gatedcrew` for the package and command because section 4 says to pick the first free name. The repo keeps the name `shiftlog`.
 - Run state lives in `<work>/.git/gatedcrew/` vs a folder in the working tree vs a sibling folder. Picked `.git/gatedcrew/`: `git clean -x` never touches it, the evaluator's clone never copies it, and `git status` never shows it.
